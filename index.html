@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JumpLab">
+  <meta name="description" content="A home volleyball vertical-jump training planner and progress tracker.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>JumpLab — Volleyball Training</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">J</span><div><strong>JUMPLAB</strong><small>VOLLEYBALL PERFORMANCE</small></div></div>
+    <span class="offline-pill"><i></i> HOME PLAN</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">CHRISTMAS TRAINING PLAN · HOME EDITION</div>
+      <h1>Build your<br><span>next-level jump.</span></h1>
+      <p>A structured four-day programme built around your four-step approach and two-foot take-off.</p>
+      <div class="hero-stats">
+        <div><strong>287<span> cm</span></strong><small>SPIKE TOUCH</small></div>
+        <div><strong>300<span> cm</span></strong><small>LONG-TERM TARGET</small></div>
+        <div><strong>4<span> days</span></strong><small>PER WEEK</small></div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="today">Today</button>
+      <button class="tab" data-tab="plan">Plan</button>
+      <button class="tab" data-tab="progress">Progress</button>
+    </nav>
+
+    <section id="today" class="panel active">
+      <div class="section-heading"><div><div class="eyebrow">YOUR TRAINING</div><h2>Today's session</h2></div><span id="today-date" class="date-chip"></span></div>
+      <div id="today-card" class="session-card"></div>
+      <div class="section-heading compact"><div><div class="eyebrow">WEEKLY RHYTHM</div><h2>This week</h2></div></div>
+      <div id="week-strip" class="week-strip"></div>
+      <div class="notice"><strong>Train smart.</strong> Stop if you feel pain, especially in your knees, ankles, Achilles tendons or shins. Don't make up missed sessions by stacking hard jump days.</div>
+    </section>
+
+    <section id="plan" class="panel">
+      <div class="eyebrow">YOUR FOUR-DAY SPLIT</div><h2>Training plan</h2>
+      <p class="muted">Tap a day to see its exercises. Jump sessions should be high quality, not exhausting.</p>
+      <div id="plan-list" class="plan-list"></div>
+      <div class="notice"><strong>Warm-up first · 8–10 minutes.</strong> Easy marching or jogging, leg swings, ankle rocks, walking lunges, bodyweight squats and a few gentle practice jumps.</div>
+      <div class="notice warning"><strong>For a 16-year-old athlete:</strong> Use a clear, non-slip surface, avoid heavy unsupervised loading, eat enough to support growth and training, and aim for 8–10 hours of sleep. Get a coach or qualified adult to check unfamiliar exercises.</div>
+    </section>
+
+    <section id="progress" class="panel">
+      <div class="eyebrow">MEASURE · LOG · IMPROVE</div><h2>Your progress</h2>
+      <div class="progress-grid">
+        <div class="metric"><small>Current spike touch</small><strong id="current-touch-display">287 cm</strong></div>
+        <div class="metric"><small>Long-term target</small><strong>300 cm</strong></div>
+      </div>
+      <div class="field"><label for="touch-input">Latest maximum spike touch (cm)</label><div class="input-row"><input id="touch-input" type="number" inputmode="decimal" min="0" max="400" step="0.5" value="287"><button id="save-touch" class="primary small">Save</button></div></div>
+      <div class="field"><label for="reach-input">Standing reach (cm) <span class="optional">optional</span></label><div class="input-row"><input id="reach-input" type="number" inputmode="decimal" min="0" max="300" step="0.5" placeholder="Measure flat-footed"><button id="save-reach" class="secondary small">Save</button></div><p id="vertical-result" class="hint">Add your standing reach to estimate your approach vertical.</p></div>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+      <p id="progress-caption" class="hint">Track your own measurements over time. A 300 cm touch is a goal, not a guaranteed deadline.</p>
+      <div class="field"><label for="log-note">Training notes</label><textarea id="log-note" rows="3" placeholder="How did the session feel? Any soreness, wins or technique cues?"></textarea><button id="save-note" class="secondary full">Save note</button></div>
+      <div class="history-heading"><h3>Measurement history</h3><button id="clear-history" class="text-button">Clear</button></div>
+      <div id="history" class="history"></div>
+      <div class="notice">Measure under similar conditions, when rested and pain-free. Avoid testing your maximum jump every day; every 2–3 weeks is plenty.</div>
+    </section>
+  </main>
+
+  <footer><span>JUMPLAB</span><small>Consistency beats maxing out every day.</small></footer>
+
+  <div id="exercise-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <button id="close-modal" class="close" aria-label="Close">×</button>
+      <div class="eyebrow" id="modal-day"></div><h2 id="modal-title"></h2><p id="modal-description" class="muted"></p>
+      <div id="modal-exercises" class="exercise-list"></div>
+      <div class="modal-footer"><button id="finish-session" class="primary full">Mark session complete</button></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
